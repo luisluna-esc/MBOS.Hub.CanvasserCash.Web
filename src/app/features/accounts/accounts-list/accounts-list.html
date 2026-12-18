@@ -1,0 +1,33 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-semibold text-foreground">{{ 'accounts.title' | translate }}</h1>
+      <p class="text-sm text-muted-foreground">{{ 'accounts.subtitle' | translate }}</p>
+    </div>
+    <app-excel-download-button [loading]="downloading()" (download)="downloadExcel()" />
+  </div>
+
+  @if (ready()) {
+    <app-filters [fields]="filterFields()" [initialValues]="initialFilters()" (search)="onSearch($event)" (clear)="onClear()" />
+  }
+
+  @if (errorCode()) {
+    <div class="rounded-lg border border-border">
+      <app-error-state [code]="errorCode()!" />
+    </div>
+  } @else {
+    <app-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [actions]="actions()"
+      [totalRecords]="totalRecords()"
+      [pageNumber]="pageNumber()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      [emptyMessage]="'table.empty' | translate"
+      [loading]="loading()"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+</div>

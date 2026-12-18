@@ -1,0 +1,106 @@
+<app-dialog
+  [title]="data.name"
+  [saveDisabled]="false"
+  [saveLabel]="'dialog.close' | translate"
+  [showCancel]="false"
+  size="large"
+  (save)="close()"
+  (cancel)="close()"
+>
+  @if (errorCode()) {
+    <app-error-state [code]="errorCode()!" />
+  } @else if (detail(); as d) {
+    <div class="flex flex-col gap-5">
+      <!-- Ganado, canjeado y saldo: lo que importa de un vistazo. -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-3"></div>
+          <span class="text-sm text-muted-foreground">{{ 'accounts.columns.earned' | translate }}</span>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ formatCash(d.summary.totalEarned) }}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-6"></div>
+          <span class="text-sm text-muted-foreground">{{ 'accounts.columns.redeemed' | translate }}</span>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ formatCash(d.summary.totalRedeemed) }}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-border bg-primary p-4 text-primary-foreground">
+          <span class="text-sm text-primary-foreground/80">{{ 'accounts.columns.balance' | translate }}</span>
+          <p class="mt-1 text-2xl font-bold">{{ formatCash(d.summary.balance) }}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <span class="inline-flex items-center gap-1.5"><app-icon name="team" /> {{ d.summary.teamName }}</span>
+        <span class="inline-flex items-center gap-1.5"><app-icon name="clock" /> {{ formatQuantity(d.summary.totalHours) }} {{ 'accounts.hoursShort' | translate }}</span>
+        <span class="inline-flex items-center gap-1.5"><app-icon name="presentation" /> {{ d.summary.totalPresentations }} {{ 'accounts.presentationsShort' | translate }}</span>
+        <span class="inline-flex items-center gap-1.5"><app-icon name="book" /> {{ d.summary.totalBooks }} {{ 'accounts.booksShort' | translate }}</span>
+        <span class="inline-flex items-center gap-1.5"><app-icon name="trophy" /> {{ d.summary.bonusCount }} {{ 'accounts.bonusShort' | translate }}</span>
+      </div>
+
+      <section class="flex flex-col gap-2">
+        <h3 class="text-sm font-semibold text-foreground">{{ 'accounts.detail.reports' | translate }} ({{ d.reports.length }})</h3>
+        <div class="max-h-72 overflow-auto rounded-md border border-border">
+          <table class="w-full divide-y divide-border text-sm">
+            <thead class="sticky top-0 bg-surface">
+              <tr>
+                <th class="px-3 py-2 text-left font-semibold text-foreground">{{ 'dailyReports.columns.date' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'dailyReports.columns.hours' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'dailyReports.columns.presentations' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'dailyReports.columns.books' | translate }}</th>
+                <th class="px-3 py-2 text-center font-semibold text-foreground">{{ 'dailyReports.columns.bonus' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'dailyReports.columns.earned' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border bg-background">
+              @for (r of d.reports; track r.dailyReportId) {
+                <tr>
+                  <td class="px-3 py-2">{{ formatDate(r.reportDate) }}</td>
+                  <td class="px-3 py-2 text-right">{{ formatQuantity(r.hours) }}</td>
+                  <td class="px-3 py-2 text-right">{{ r.presentations }}</td>
+                  <td class="px-3 py-2 text-right">{{ r.books }}</td>
+                  <td class="px-3 py-2 text-center">{{ (r.hasBonus ? 'common.yes' : 'common.no') | translate }}</td>
+                  <td class="px-3 py-2 text-right font-medium">{{ formatCash(r.earnedCash) }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="6" class="px-3 py-6 text-center text-muted-foreground">{{ 'table.empty' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <h3 class="text-sm font-semibold text-foreground">{{ 'accounts.detail.redemptions' | translate }} ({{ d.redemptions.length }})</h3>
+        <div class="max-h-60 overflow-auto rounded-md border border-border">
+          <table class="w-full divide-y divide-border text-sm">
+            <thead class="sticky top-0 bg-surface">
+              <tr>
+                <th class="px-3 py-2 text-left font-semibold text-foreground">{{ 'redemptions.columns.date' | translate }}</th>
+                <th class="px-3 py-2 text-left font-semibold text-foreground">{{ 'redemptions.columns.prize' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'redemptions.columns.quantity' | translate }}</th>
+                <th class="px-3 py-2 text-right font-semibold text-foreground">{{ 'redemptions.columns.total' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border bg-background">
+              @for (x of d.redemptions; track x.redemptionId) {
+                <tr>
+                  <td class="px-3 py-2">{{ formatDate(x.redemptionDate) }}</td>
+                  <td class="px-3 py-2">{{ x.prizeName }}</td>
+                  <td class="px-3 py-2 text-right">{{ x.quantity }}</td>
+                  <td class="px-3 py-2 text-right font-medium">{{ formatCash(x.total) }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4" class="px-3 py-6 text-center text-muted-foreground">{{ 'table.empty' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-3">
+      <app-skeleton height="5rem" />
+      <app-skeleton height="12rem" />
+    </div>
+  }
+</app-dialog>

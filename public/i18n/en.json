@@ -1,0 +1,612 @@
+{
+  "shortcuts": {
+    "keySpace": "Space",
+    "filterEnter": "In filters: search right away",
+    "switchToggle": "Switch (Yes / No): toggle it",
+    "dateOpen": "Date: open the calendar (move with arrows)",
+    "dateMonth": "Open calendar: previous or next month",
+    "dateDay": "Date: one day more or less",
+    "dateToday": "Date: today",
+    "dateType": "Date: type it (13102026, 13/10/26 or 13/10)",
+    "selectPick": "Open list: choose (Tab also moves to the next field)",
+    "selectMove": "Open list: move between options",
+    "selectType": "Option list: type the first letters to choose",
+    "selectOpen": "Option list: open it",
+    "prevField": "Go back to the previous field",
+    "nextField": "Go to the next field",
+    "groupFields": "Fields and filters",
+    "or": "or",
+    "title": "Keyboard shortcuts",
+    "onMac": "Mac keys",
+    "onWindows": "Windows keys",
+    "then": "then",
+    "footer": "Letter shortcuts do not work while typing in a field; Save, Esc and Ctrl/⌘ shortcuts do.",
+    "groupGeneral": "General",
+    "groupForms": "Forms",
+    "groupLists": "Lists",
+    "groupGoTo": "Go to",
+    "palette": "Search a screen and go to it",
+    "help": "Show this shortcut list",
+    "sidebar": "Show or hide the side menu",
+    "cancel": "Close the open window",
+    "save": "Save (or Continue, in the header)",
+    "new": "New record (product, issue, transfer...)",
+    "addLine": "Add a product",
+    "enterPrice": "In the price: add another line",
+    "productArrows": "In the product: choose from the list",
+    "productTab": "In the product: confirm and move to the next field",
+    "search": "Go to the list search box",
+    "nextPage": "Next page",
+    "prevPage": "Previous page",
+    "goHome": "Home",
+    "paletteSearch": "Type the name of a screen...",
+    "paletteEmpty": "No screens with that name.",
+    "paletteHint": "↑ ↓ to choose, Enter to open, Esc to close",
+    "goDailyReports": "Go to Daily Reports",
+    "goAccounts": "Go to Individual Accounts",
+    "goRanking": "Go to Ranking",
+    "goRedemptions": "Go to Redemptions"
+  },
+  "language": {
+    "select": "Language",
+    "es": "Spanish",
+    "en": "English",
+    "pt": "Portuguese"
+  },
+  "shell": {
+    "collapseMenu": "Collapse menu",
+    "expandMenu": "Expand menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "roles": {
+    "title": "Roles",
+    "new": "New role",
+    "filters": {
+      "search": "Search by name",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "permissions": "Permissions",
+      "menus": "Menus"
+    },
+    "form": {
+      "newTitle": "New role",
+      "editTitle": "Edit role",
+      "name": "Name",
+      "description": "Description",
+      "isActive": "Active",
+      "success": "Role saved successfully.",
+      "error": "The role could not be saved."
+    },
+    "delete": {
+      "title": "Delete role",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Role deleted successfully.",
+      "error": "The role could not be deleted."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "loading": "Loading...",
+      "empty": "No permissions available.",
+      "error": "The permission could not be updated.",
+      "locked": "The M-BOS role always keeps full access; its permissions cannot be changed."
+    },
+    "menus": {
+      "title": "Visible menus",
+      "general": "General",
+      "loading": "Loading...",
+      "empty": "No menu items available.",
+      "error": "The menu could not be updated.",
+      "hint": "Check the modules this role can see. A module with no role checked is not visible to anyone."
+    }
+  },
+  "permissions": {
+    "title": "Permissions",
+    "new": "New permission",
+    "filters": {
+      "search": "Search by name",
+      "module": "Module",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "module": "Module",
+      "description": "Description",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "form": {
+      "newTitle": "New permission",
+      "editTitle": "Edit permission",
+      "code": "Code",
+      "name": "Name",
+      "module": "Module",
+      "description": "Description",
+      "isActive": "Active",
+      "success": "Permission saved successfully.",
+      "error": "The permission could not be saved."
+    },
+    "delete": {
+      "title": "Delete permission",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "Permission deleted successfully.",
+      "error": "The permission could not be deleted."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "new": "New user",
+    "filters": {
+      "search": "Search by name, username, or email",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "columns": {
+      "name": "Name",
+      "username": "Username",
+      "email": "Email",
+      "status": "Status"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "roles": "Roles"
+    },
+    "form": {
+      "newTitle": "New user",
+      "editTitle": "Edit user",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "emailInvalid": "Email must include an \"@\".",
+      "username": "Username",
+      "password": "Password",
+      "passwordHint": "Leave blank to keep the current password.",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "Passwords do not match.",
+      "isActive": "Active",
+      "success": "User saved successfully.",
+      "error": "The user could not be saved."
+    },
+    "delete": {
+      "title": "Delete user",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "success": "User deleted successfully.",
+      "error": "The user could not be deleted."
+    },
+    "roles": {
+      "title": "Roles",
+      "loading": "Loading...",
+      "empty": "No roles available.",
+      "error": "The role could not be updated."
+    }
+  },
+  "dialog": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+  "table": {
+    "moreActions": "More options",
+    "empty": "No data to display.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {{page}} of {{total}}",
+    "pageSize": "Per page:",
+    "actions": "Options"
+  },
+  "filters": {
+    "clear": "Clear"
+  },
+  "errorState": {
+    "400": {
+      "title": "Invalid request",
+      "description": "The request could not be processed. Check the data and try again."
+    },
+    "401": {
+      "title": "Unauthorized",
+      "description": "You need to sign in to access this content."
+    },
+    "403": {
+      "title": "Access denied",
+      "description": "You don't have permission to view this section."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The content you're looking for doesn't exist or was moved."
+    },
+    "500": {
+      "title": "Server error",
+      "description": "Something unexpected happened. Please try again later."
+    },
+    "503": {
+      "title": "Service unavailable",
+      "description": "The service isn't available right now. Please try again later."
+    },
+    "default": {
+      "title": "An error occurred",
+      "description": "Something went wrong. Please try again."
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "welcomeTitle": "Welcome to ColporCash",
+    "welcomeDescription": "Record the canvassers’ daily work, turn hours, presentations and books into ColporCash and follow the team ranking.",
+    "usernameOrEmail": "Username or email",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": "Sign-in failed."
+  },
+  "profile": {
+    "title": "My profile",
+    "fullName": "Name",
+    "username": "Username",
+    "email": "Email",
+    "roles": "Roles"
+  },
+  "common": {
+    "logout": "Log out",
+    "loading": "Loading...",
+    "campaign": "Campaign",
+    "team": "Team",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "edit": "Edit",
+    "delete": "Delete",
+    "yes": "Yes",
+    "no": "No",
+    "dateFrom": "From",
+    "dateTo": "To",
+    "excel": {
+      "download": "Download Excel",
+      "downloading": "Downloading...",
+      "error": "Could not download the Excel file."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "dailyReports": "Daily Reports",
+    "accounts": "Individual Accounts",
+    "ranking": "Team Ranking",
+    "store": "Store",
+    "redemptions": "Redemptions",
+    "prizes": "Prizes",
+    "settings": "Settings",
+    "campaigns": "Campaigns",
+    "teams": "Teams",
+    "canvassers": "Canvassers",
+    "admin": "Administration",
+    "users": "Users",
+    "roles": "Roles",
+    "permissions": "Permissions"
+  },
+  "inbox": {
+    "toast": {
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "home": {
+    "greeting": "Hi, {{username}}",
+    "yourRoleLabel": "Your role",
+    "whatYouDo": "What you do",
+    "campaignLabel": "Campaign: {{name}}",
+    "noCampaign": "There are no campaigns yet. Create one in Settings → Campaigns.",
+    "dashboard": {
+      "earned": "ColporCash earned",
+      "redeemed": "ColporCash redeemed",
+      "balance": "Available balance",
+      "canvassers": "Active canvassers",
+      "hours": "Hours worked",
+      "presentations": "Presentations",
+      "books": "Books delivered",
+      "teamsChart": "ColporCash earned by team",
+      "topCanvassers": "Top 10 canvassers",
+      "dailyChart": "ColporCash earned per day",
+      "empty": "No reports in this campaign yet."
+    },
+    "roles": {
+      "mbos": {
+        "summary": "You manage the whole system: users, roles, menus and every campaign.",
+        "tasks": [
+          "Create users and assign their role",
+          "Decide which menus each role sees",
+          "Review the progress of every campaign"
+        ]
+      },
+      "admin": {
+        "summary": "You organize the campaign: its values, teams, canvassers and the prize store. You record ColporCash redemptions.",
+        "tasks": [
+          "Set up the campaign and what each activity is worth",
+          "Load teams, canvassers and prizes",
+          "Record the store redemptions"
+        ]
+      },
+      "leader": {
+        "summary": "You run your team’s day-to-day: record what each canvasser worked and follow their balance and the ranking.",
+        "tasks": [
+          "Record your team’s daily reports",
+          "Check each canvasser’s account",
+          "Follow the team ranking"
+        ]
+      }
+    }
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "subtitle": "Each campaign has its own values, teams and store.",
+    "new": "New campaign",
+    "filters": {
+      "search": "Search campaign"
+    },
+    "columns": {
+      "name": "Campaign",
+      "startDate": "Start",
+      "endDate": "End",
+      "hourValue": "Hour",
+      "presentationValue": "Presentation",
+      "bookValue": "Book",
+      "bonusValue": "Bonus"
+    },
+    "form": {
+      "newTitle": "New campaign",
+      "editTitle": "Edit campaign",
+      "name": "Name",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "valuesTitle": "Value table (virtual bills)",
+      "valuesHint": "How many ColporCash each activity is worth. Changing them recalculates the campaign’s reports.",
+      "hourValue": "1 hour worked",
+      "presentationValue": "1 presentation",
+      "bookValue": "1 book delivered",
+      "bonusValue": "Extra bonus",
+      "bonusGoal": "Bonus goal",
+      "isActive": "Active campaign",
+      "success": "Campaign saved.",
+      "error": "Could not save the campaign."
+    },
+    "delete": {
+      "title": "Delete campaign",
+      "message": "Delete the campaign \"{{name}}\"?",
+      "success": "Campaign deleted.",
+      "error": "Could not delete the campaign."
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "subtitle": "Teams taking part in each campaign and their leader.",
+    "new": "New team",
+    "filters": {
+      "search": "Search team"
+    },
+    "columns": {
+      "name": "Team",
+      "leader": "Leader",
+      "members": "Active canvassers"
+    },
+    "form": {
+      "newTitle": "New team",
+      "editTitle": "Edit team",
+      "name": "Team name",
+      "leader": "Team leader",
+      "leaderHint": "User with the \"Lider de Equipo\" role: they will record this team’s reports.",
+      "isActive": "Active team",
+      "success": "Team saved.",
+      "error": "Could not save the team."
+    },
+    "delete": {
+      "title": "Delete team",
+      "message": "Delete the team \"{{name}}\"?",
+      "success": "Team deleted.",
+      "error": "Could not delete the team."
+    }
+  },
+  "canvassers": {
+    "title": "Canvassers",
+    "subtitle": "Members of each team.",
+    "new": "New canvasser",
+    "filters": {
+      "search": "Search by name or ID"
+    },
+    "columns": {
+      "name": "Canvasser name",
+      "document": "ID",
+      "phone": "Phone"
+    },
+    "form": {
+      "newTitle": "New canvasser",
+      "editTitle": "Edit canvasser",
+      "name": "Full name",
+      "document": "ID number",
+      "phone": "Phone",
+      "isActive": "Active canvasser",
+      "success": "Canvasser saved.",
+      "error": "Could not save the canvasser."
+    },
+    "delete": {
+      "title": "Delete canvasser",
+      "message": "Delete \"{{name}}\"?",
+      "success": "Canvasser deleted.",
+      "error": "Could not delete the canvasser."
+    }
+  },
+  "prizes": {
+    "title": "Prizes",
+    "subtitle": "Store catalog: what can be redeemed with ColporCash.",
+    "new": "New prize",
+    "unlimited": "Unlimited",
+    "filters": {
+      "search": "Search prize"
+    },
+    "columns": {
+      "name": "Prize",
+      "description": "Description",
+      "price": "Price (ColporCash)",
+      "stock": "Available"
+    },
+    "form": {
+      "newTitle": "New prize",
+      "editTitle": "Edit prize",
+      "name": "Name",
+      "description": "Description",
+      "price": "Price in ColporCash",
+      "stock": "Units available",
+      "stockHint": "Empty = unlimited.",
+      "isActive": "Available in the store",
+      "success": "Prize saved.",
+      "error": "Could not save the prize."
+    },
+    "delete": {
+      "title": "Delete prize",
+      "message": "Delete the prize \"{{name}}\"?",
+      "success": "Prize deleted.",
+      "error": "Could not delete the prize."
+    }
+  },
+  "dailyReports": {
+    "title": "Daily Reports",
+    "subtitle": "Hours, presentations and books of each canvasser per day. Bills are calculated automatically.",
+    "new": "New report",
+    "filters": {
+      "search": "Search canvasser"
+    },
+    "columns": {
+      "date": "Date",
+      "canvasser": "Canvasser",
+      "hours": "Hours",
+      "presentations": "Presentations",
+      "books": "Books",
+      "bonus": "Bonus?",
+      "earned": "Bills earned"
+    },
+    "form": {
+      "newTitle": "New daily report",
+      "editTitle": "Edit daily report",
+      "date": "Date",
+      "canvasser": "Canvasser",
+      "hours": "Hours worked",
+      "presentations": "Presentations",
+      "books": "Books delivered",
+      "bonus": "Extra bonus",
+      "hasBonus": "Did they meet the extra bonus goal?",
+      "bonusGoal": "Goal: {{goal}}",
+      "notes": "Notes",
+      "activityRequired": "Enter at least hours, presentations or books.",
+      "preview": "Bills for the day",
+      "previewEmpty": "Choose a canvasser to see the calculation.",
+      "total": "Total",
+      "success": "Report saved.",
+      "error": "Could not save the report."
+    },
+    "delete": {
+      "title": "Delete report",
+      "message": "Delete {{name}}’s report from {{date}}?",
+      "success": "Report deleted.",
+      "error": "Could not delete the report."
+    }
+  },
+  "accounts": {
+    "title": "Individual Accounts",
+    "subtitle": "Each canvasser’s totals: what they earned, what they redeemed and their available balance.",
+    "viewDetail": "View statement",
+    "filters": {
+      "search": "Search canvasser"
+    },
+    "columns": {
+      "name": "Canvasser name",
+      "hours": "Total hours",
+      "presentations": "Total presentations",
+      "books": "Total books",
+      "earned": "ColporCash earned",
+      "redeemed": "ColporCash redeemed",
+      "balance": "Available balance"
+    },
+    "hoursShort": "hours",
+    "presentationsShort": "presentations",
+    "booksShort": "books",
+    "bonusShort": "bonuses",
+    "detail": {
+      "reports": "Daily reports",
+      "redemptions": "Redemptions"
+    }
+  },
+  "ranking": {
+    "title": "Team Ranking",
+    "subtitle": "Teams ordered by ColporCash earned.",
+    "place": "#{{position}}",
+    "cardDetail": "{{members}} canvassers · balance {{balance}}",
+    "chartTitle": "ColporCash earned by team",
+    "total": "CAMPAIGN TOTAL",
+    "columns": {
+      "team": "Team",
+      "members": "Active members",
+      "hours": "Total hours",
+      "presentations": "Total presentations",
+      "books": "Total books",
+      "earned": "ColporCash earned",
+      "redeemed": "ColporCash redeemed",
+      "balance": "Available balance"
+    }
+  },
+  "redemptions": {
+    "title": "Redemptions",
+    "subtitle": "ColporCash exchanged for store prizes.",
+    "new": "New redemption",
+    "void": "Void redemption",
+    "filters": {
+      "search": "Search canvasser or prize"
+    },
+    "columns": {
+      "date": "Date",
+      "canvasser": "Canvasser",
+      "prize": "Prize",
+      "quantity": "Quantity",
+      "unitPrice": "Price",
+      "total": "Total",
+      "notes": "Notes"
+    },
+    "form": {
+      "title": "New redemption",
+      "submit": "Redeem",
+      "date": "Date",
+      "canvasser": "Canvasser",
+      "prize": "Prize",
+      "quantity": "Quantity",
+      "notes": "Notes",
+      "left": "{{stock}} left",
+      "balance": "Current balance",
+      "cost": "Redemption cost",
+      "remaining": "Remaining balance",
+      "insufficient": "The canvasser does not have enough balance.",
+      "outOfStock": "Only {{stock}} units of this prize are left.",
+      "noPrizes": "This campaign has no active prizes. Add them in Store → Prizes.",
+      "success": "Redemption recorded.",
+      "error": "Could not record the redemption."
+    },
+    "voidConfirm": {
+      "title": "Void redemption",
+      "message": "Void the \"{{prize}}\" redemption by {{name}}? {{total}} ColporCash will go back to their balance.",
+      "success": "Redemption voided.",
+      "error": "Could not void the redemption."
+    }
+  }
+}

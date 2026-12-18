@@ -1,0 +1,612 @@
+{
+  "shortcuts": {
+    "keySpace": "Espacio",
+    "filterEnter": "En los filtros: buscar al instante",
+    "switchToggle": "Interruptor (Sí / No): cambiarlo",
+    "dateOpen": "Fecha: abrir el calendario (se recorre con flechas)",
+    "dateMonth": "Calendario abierto: mes anterior o siguiente",
+    "dateDay": "Fecha: un día más o menos",
+    "dateToday": "Fecha: hoy",
+    "dateType": "Fecha: escribirla (13102026, 13/10/26 o 13/10)",
+    "selectPick": "Lista abierta: elegir (con Tab, además pasa al siguiente campo)",
+    "selectMove": "Lista abierta: moverse entre opciones",
+    "selectType": "Lista de opciones: escribir las primeras letras para elegir",
+    "selectOpen": "Lista de opciones: abrirla",
+    "prevField": "Volver al campo anterior",
+    "nextField": "Pasar al siguiente campo",
+    "groupFields": "Campos y filtros",
+    "or": "o",
+    "title": "Atajos de teclado",
+    "onMac": "Teclas de Mac",
+    "onWindows": "Teclas de Windows",
+    "then": "y luego",
+    "footer": "Los atajos de letras no funcionan mientras escribes en un campo; Guardar, Esc y los de Ctrl/⌘ sí.",
+    "groupGeneral": "General",
+    "groupForms": "Formularios",
+    "groupLists": "Listas",
+    "groupGoTo": "Ir a",
+    "palette": "Buscar una pantalla e ir a ella",
+    "help": "Ver esta lista de atajos",
+    "sidebar": "Mostrar u ocultar el menú lateral",
+    "cancel": "Cerrar la ventana abierta",
+    "save": "Guardar (o Continuar, en el encabezado)",
+    "new": "Nuevo registro (producto, salida, transferencia...)",
+    "addLine": "Agregar un producto",
+    "enterPrice": "En el precio: agregar otra línea",
+    "productArrows": "En el producto: elegir de la lista",
+    "productTab": "En el producto: confirmar y pasar al siguiente campo",
+    "search": "Ir al buscador de la lista",
+    "nextPage": "Página siguiente",
+    "prevPage": "Página anterior",
+    "goHome": "Inicio",
+    "paletteSearch": "Escribe el nombre de una pantalla...",
+    "paletteEmpty": "No hay pantallas con ese nombre.",
+    "paletteHint": "↑ ↓ para elegir, Enter para abrir, Esc para cerrar",
+    "goDailyReports": "Ir a Reportes Diarios",
+    "goAccounts": "Ir a Cuenta Individual",
+    "goRanking": "Ir al Ranking",
+    "goRedemptions": "Ir a Canjes"
+  },
+  "language": {
+    "select": "Idioma",
+    "es": "Español",
+    "en": "Inglés",
+    "pt": "Portugués"
+  },
+  "shell": {
+    "collapseMenu": "Contraer menú",
+    "expandMenu": "Expandir menú",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "roles": {
+    "title": "Roles",
+    "new": "Nuevo rol",
+    "filters": {
+      "search": "Buscar por nombre",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "permissions": "Permisos",
+      "menus": "Menús"
+    },
+    "form": {
+      "newTitle": "Nuevo rol",
+      "editTitle": "Editar rol",
+      "name": "Nombre",
+      "description": "Descripción",
+      "isActive": "Activo",
+      "success": "Rol guardado correctamente.",
+      "error": "No se pudo guardar el rol."
+    },
+    "delete": {
+      "title": "Eliminar rol",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Rol eliminado correctamente.",
+      "error": "No se pudo eliminar el rol."
+    },
+    "permissions": {
+      "title": "Permisos",
+      "loading": "Cargando...",
+      "empty": "No hay permisos disponibles.",
+      "error": "No se pudo actualizar el permiso.",
+      "locked": "El rol M-BOS siempre mantiene acceso completo; sus permisos no se pueden modificar."
+    },
+    "menus": {
+      "title": "Menús visibles",
+      "general": "General",
+      "loading": "Cargando...",
+      "empty": "No hay módulos de menú disponibles.",
+      "error": "No se pudo actualizar el menú.",
+      "hint": "Marca aquí los módulos que este rol puede ver. Un módulo sin ningún rol marcado no lo ve nadie."
+    }
+  },
+  "permissions": {
+    "title": "Permisos",
+    "new": "Nuevo permiso",
+    "filters": {
+      "search": "Buscar por nombre",
+      "module": "Módulo",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "module": "Módulo",
+      "description": "Descripción",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "newTitle": "Nuevo permiso",
+      "editTitle": "Editar permiso",
+      "code": "Código",
+      "name": "Nombre",
+      "module": "Módulo",
+      "description": "Descripción",
+      "isActive": "Activo",
+      "success": "Permiso guardado correctamente.",
+      "error": "No se pudo guardar el permiso."
+    },
+    "delete": {
+      "title": "Eliminar permiso",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Permiso eliminado correctamente.",
+      "error": "No se pudo eliminar el permiso."
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "new": "Nuevo usuario",
+    "filters": {
+      "search": "Buscar por nombre, usuario o correo",
+      "status": "Estado",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "columns": {
+      "name": "Nombre",
+      "username": "Usuario",
+      "email": "Correo",
+      "status": "Estado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "roles": "Roles"
+    },
+    "form": {
+      "newTitle": "Nuevo usuario",
+      "editTitle": "Editar usuario",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "email": "Correo",
+      "emailInvalid": "El correo debe incluir un \"@\".",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "passwordHint": "Deja en blanco para mantener la contraseña actual.",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "isActive": "Activo",
+      "success": "Usuario guardado correctamente.",
+      "error": "No se pudo guardar el usuario."
+    },
+    "delete": {
+      "title": "Eliminar usuario",
+      "message": "¿Seguro que deseas eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "success": "Usuario eliminado correctamente.",
+      "error": "No se pudo eliminar el usuario."
+    },
+    "roles": {
+      "title": "Roles",
+      "loading": "Cargando...",
+      "empty": "No hay roles disponibles.",
+      "error": "No se pudo actualizar el rol."
+    }
+  },
+  "dialog": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar"
+  },
+  "table": {
+    "moreActions": "Más opciones",
+    "empty": "No hay datos para mostrar.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageInfo": "Página {{page}} de {{total}}",
+    "pageSize": "Por página:",
+    "actions": "Opciones"
+  },
+  "filters": {
+    "clear": "Limpiar"
+  },
+  "errorState": {
+    "400": {
+      "title": "Solicitud inválida",
+      "description": "La solicitud no pudo ser procesada. Verifica los datos e inténtalo de nuevo."
+    },
+    "401": {
+      "title": "No autorizado",
+      "description": "Debes iniciar sesión para acceder a este contenido."
+    },
+    "403": {
+      "title": "Acceso denegado",
+      "description": "No tienes permisos para ver esta sección."
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "description": "El contenido que buscas no existe o fue movido."
+    },
+    "500": {
+      "title": "Error del servidor",
+      "description": "Ocurrió un problema inesperado. Inténtalo más tarde."
+    },
+    "503": {
+      "title": "Servicio no disponible",
+      "description": "El servicio no está disponible en este momento. Inténtalo más tarde."
+    },
+    "default": {
+      "title": "Ocurrió un error",
+      "description": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "welcomeTitle": "Bienvenido a ColporCash",
+    "welcomeDescription": "Registra el trabajo diario de los colportores, convierte horas, presentaciones y libros en ColporCash y sigue el ranking de los equipos.",
+    "usernameOrEmail": "Usuario o correo",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "error": "No se pudo iniciar sesión."
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "fullName": "Nombre",
+    "username": "Usuario",
+    "email": "Correo",
+    "roles": "Roles"
+  },
+  "common": {
+    "logout": "Cerrar sesión",
+    "loading": "Cargando...",
+    "campaign": "Campaña",
+    "team": "Equipo",
+    "status": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "yes": "Sí",
+    "no": "No",
+    "dateFrom": "Desde",
+    "dateTo": "Hasta",
+    "excel": {
+      "download": "Descargar Excel",
+      "downloading": "Descargando...",
+      "error": "No se pudo descargar el Excel."
+    }
+  },
+  "nav": {
+    "home": "Inicio",
+    "dailyReports": "Reportes Diarios",
+    "accounts": "Cuenta Individual",
+    "ranking": "Ranking por Equipos",
+    "store": "Tienda",
+    "redemptions": "Canjes",
+    "prizes": "Premios",
+    "settings": "Configuración",
+    "campaigns": "Campañas",
+    "teams": "Equipos",
+    "canvassers": "Colportores",
+    "admin": "Administración",
+    "users": "Usuarios",
+    "roles": "Roles",
+    "permissions": "Permisos"
+  },
+  "inbox": {
+    "toast": {
+      "copy": "Copiar",
+      "copied": "Copiado"
+    }
+  },
+  "home": {
+    "greeting": "Hola, {{username}}",
+    "yourRoleLabel": "Tu rol",
+    "whatYouDo": "De qué te encargas",
+    "campaignLabel": "Campaña: {{name}}",
+    "noCampaign": "Todavía no hay campañas. Crea una en Configuración → Campañas.",
+    "dashboard": {
+      "earned": "ColporCash ganados",
+      "redeemed": "ColporCash canjeados",
+      "balance": "Saldo disponible",
+      "canvassers": "Colportores activos",
+      "hours": "Horas trabajadas",
+      "presentations": "Presentaciones",
+      "books": "Libros entregados",
+      "teamsChart": "ColporCash ganados por equipo",
+      "topCanvassers": "Top 10 colportores",
+      "dailyChart": "ColporCash ganados por día",
+      "empty": "Aún no hay reportes en esta campaña."
+    },
+    "roles": {
+      "mbos": {
+        "summary": "Administras el sistema completo: usuarios, roles, menús y todas las campañas.",
+        "tasks": [
+          "Crear usuarios y asignarles su rol",
+          "Definir qué menús ve cada rol",
+          "Revisar el avance de todas las campañas"
+        ]
+      },
+      "admin": {
+        "summary": "Organizas la campaña: sus valores, equipos, colportores y la tienda de premios. Registras los canjes de ColporCash.",
+        "tasks": [
+          "Configurar la campaña y cuánto vale cada actividad",
+          "Cargar equipos, colportores y premios",
+          "Registrar los canjes en la tienda"
+        ]
+      },
+      "leader": {
+        "summary": "Llevas el día a día de tu equipo: registras lo que cada colportor trabajó y sigues su saldo y el ranking.",
+        "tasks": [
+          "Registrar los reportes diarios de tu equipo",
+          "Revisar la cuenta de cada colportor",
+          "Seguir el ranking de equipos"
+        ]
+      }
+    }
+  },
+  "campaigns": {
+    "title": "Campañas",
+    "subtitle": "Cada campaña tiene su tabla de valores, sus equipos y su tienda.",
+    "new": "Nueva campaña",
+    "filters": {
+      "search": "Buscar campaña"
+    },
+    "columns": {
+      "name": "Campaña",
+      "startDate": "Inicio",
+      "endDate": "Fin",
+      "hourValue": "Hora",
+      "presentationValue": "Presentación",
+      "bookValue": "Libro",
+      "bonusValue": "Bono"
+    },
+    "form": {
+      "newTitle": "Nueva campaña",
+      "editTitle": "Editar campaña",
+      "name": "Nombre",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "valuesTitle": "Tabla de valores (billetes virtuales)",
+      "valuesHint": "Cuántos ColporCash vale cada actividad. Si los cambias, se recalculan los reportes de la campaña.",
+      "hourValue": "1 hora trabajada",
+      "presentationValue": "1 presentación",
+      "bookValue": "1 libro entregado",
+      "bonusValue": "Bono extra",
+      "bonusGoal": "Meta del bono",
+      "isActive": "Campaña activa",
+      "success": "Campaña guardada.",
+      "error": "No se pudo guardar la campaña."
+    },
+    "delete": {
+      "title": "Eliminar campaña",
+      "message": "¿Eliminar la campaña \"{{name}}\"?",
+      "success": "Campaña eliminada.",
+      "error": "No se pudo eliminar la campaña."
+    }
+  },
+  "teams": {
+    "title": "Equipos",
+    "subtitle": "Equipos participantes de cada campaña y su líder.",
+    "new": "Nuevo equipo",
+    "filters": {
+      "search": "Buscar equipo"
+    },
+    "columns": {
+      "name": "Equipo",
+      "leader": "Líder",
+      "members": "Colportores activos"
+    },
+    "form": {
+      "newTitle": "Nuevo equipo",
+      "editTitle": "Editar equipo",
+      "name": "Nombre del equipo",
+      "leader": "Líder de equipo",
+      "leaderHint": "Usuario con rol \"Lider de Equipo\": registrará los reportes de este equipo.",
+      "isActive": "Equipo activo",
+      "success": "Equipo guardado.",
+      "error": "No se pudo guardar el equipo."
+    },
+    "delete": {
+      "title": "Eliminar equipo",
+      "message": "¿Eliminar el equipo \"{{name}}\"?",
+      "success": "Equipo eliminado.",
+      "error": "No se pudo eliminar el equipo."
+    }
+  },
+  "canvassers": {
+    "title": "Colportores",
+    "subtitle": "Participantes de cada equipo.",
+    "new": "Nuevo colportor",
+    "filters": {
+      "search": "Buscar por nombre o documento"
+    },
+    "columns": {
+      "name": "Nombre del colportor",
+      "document": "Documento",
+      "phone": "Teléfono"
+    },
+    "form": {
+      "newTitle": "Nuevo colportor",
+      "editTitle": "Editar colportor",
+      "name": "Nombre completo",
+      "document": "Documento de identidad",
+      "phone": "Teléfono",
+      "isActive": "Colportor activo",
+      "success": "Colportor guardado.",
+      "error": "No se pudo guardar el colportor."
+    },
+    "delete": {
+      "title": "Eliminar colportor",
+      "message": "¿Eliminar a \"{{name}}\"?",
+      "success": "Colportor eliminado.",
+      "error": "No se pudo eliminar el colportor."
+    }
+  },
+  "prizes": {
+    "title": "Premios",
+    "subtitle": "Catálogo de la tienda: lo que se puede canjear con ColporCash.",
+    "new": "Nuevo premio",
+    "unlimited": "Sin límite",
+    "filters": {
+      "search": "Buscar premio"
+    },
+    "columns": {
+      "name": "Premio",
+      "description": "Descripción",
+      "price": "Precio (ColporCash)",
+      "stock": "Disponibles"
+    },
+    "form": {
+      "newTitle": "Nuevo premio",
+      "editTitle": "Editar premio",
+      "name": "Nombre",
+      "description": "Descripción",
+      "price": "Precio en ColporCash",
+      "stock": "Unidades disponibles",
+      "stockHint": "Vacío = sin límite.",
+      "isActive": "Disponible en la tienda",
+      "success": "Premio guardado.",
+      "error": "No se pudo guardar el premio."
+    },
+    "delete": {
+      "title": "Eliminar premio",
+      "message": "¿Eliminar el premio \"{{name}}\"?",
+      "success": "Premio eliminado.",
+      "error": "No se pudo eliminar el premio."
+    }
+  },
+  "dailyReports": {
+    "title": "Reportes Diarios",
+    "subtitle": "Horas, presentaciones y libros de cada colportor por día. Los billetes se calculan solos.",
+    "new": "Nuevo reporte",
+    "filters": {
+      "search": "Buscar colportor"
+    },
+    "columns": {
+      "date": "Fecha",
+      "canvasser": "Colportor",
+      "hours": "Horas",
+      "presentations": "Presentaciones",
+      "books": "Libros",
+      "bonus": "¿Bono?",
+      "earned": "Billetes ganados"
+    },
+    "form": {
+      "newTitle": "Nuevo reporte diario",
+      "editTitle": "Editar reporte diario",
+      "date": "Fecha",
+      "canvasser": "Colportor",
+      "hours": "Horas trabajadas",
+      "presentations": "Presentaciones",
+      "books": "Libros entregados",
+      "bonus": "Bono extra",
+      "hasBonus": "¿Cumplió la meta del bono extra?",
+      "bonusGoal": "Meta: {{goal}}",
+      "notes": "Observación",
+      "activityRequired": "Registra al menos horas, presentaciones o libros.",
+      "preview": "Billetes del día",
+      "previewEmpty": "Elige un colportor para ver el cálculo.",
+      "total": "Total",
+      "success": "Reporte guardado.",
+      "error": "No se pudo guardar el reporte."
+    },
+    "delete": {
+      "title": "Eliminar reporte",
+      "message": "¿Eliminar el reporte de {{name}} del {{date}}?",
+      "success": "Reporte eliminado.",
+      "error": "No se pudo eliminar el reporte."
+    }
+  },
+  "accounts": {
+    "title": "Cuenta Individual",
+    "subtitle": "Totales de cada colportor: lo que ganó, lo que canjeó y su saldo disponible.",
+    "viewDetail": "Ver estado de cuenta",
+    "filters": {
+      "search": "Buscar colportor"
+    },
+    "columns": {
+      "name": "Nombre del colportor",
+      "hours": "Total horas",
+      "presentations": "Total presentaciones",
+      "books": "Total libros",
+      "earned": "ColporCash ganados",
+      "redeemed": "ColporCash canjeados",
+      "balance": "Saldo disponible"
+    },
+    "hoursShort": "horas",
+    "presentationsShort": "presentaciones",
+    "booksShort": "libros",
+    "bonusShort": "bonos",
+    "detail": {
+      "reports": "Reportes diarios",
+      "redemptions": "Canjes"
+    }
+  },
+  "ranking": {
+    "title": "Ranking por Equipos",
+    "subtitle": "Equipos ordenados por ColporCash ganados.",
+    "place": "{{position}}° lugar",
+    "cardDetail": "{{members}} colportores · saldo {{balance}}",
+    "chartTitle": "ColporCash ganados por equipo",
+    "total": "TOTAL CAMPAÑA",
+    "columns": {
+      "team": "Equipo",
+      "members": "Integrantes activos",
+      "hours": "Total horas",
+      "presentations": "Total presentaciones",
+      "books": "Total libros",
+      "earned": "ColporCash ganados",
+      "redeemed": "ColporCash canjeados",
+      "balance": "Saldo disponible"
+    }
+  },
+  "redemptions": {
+    "title": "Canjes",
+    "subtitle": "ColporCash cambiados por premios de la tienda.",
+    "new": "Nuevo canje",
+    "void": "Anular canje",
+    "filters": {
+      "search": "Buscar colportor o premio"
+    },
+    "columns": {
+      "date": "Fecha",
+      "canvasser": "Colportor",
+      "prize": "Premio",
+      "quantity": "Cantidad",
+      "unitPrice": "Precio",
+      "total": "Total",
+      "notes": "Observación"
+    },
+    "form": {
+      "title": "Nuevo canje",
+      "submit": "Canjear",
+      "date": "Fecha",
+      "canvasser": "Colportor",
+      "prize": "Premio",
+      "quantity": "Cantidad",
+      "notes": "Observación",
+      "left": "quedan {{stock}}",
+      "balance": "Saldo actual",
+      "cost": "Costo del canje",
+      "remaining": "Saldo restante",
+      "insufficient": "El colportor no tiene saldo suficiente.",
+      "outOfStock": "Solo quedan {{stock}} unidades de este premio.",
+      "noPrizes": "Esta campaña no tiene premios activos. Agrégalos en Tienda → Premios.",
+      "success": "Canje registrado.",
+      "error": "No se pudo registrar el canje."
+    },
+    "voidConfirm": {
+      "title": "Anular canje",
+      "message": "¿Anular el canje de \"{{prize}}\" de {{name}}? Se devolverán {{total}} ColporCash a su saldo.",
+      "success": "Canje anulado.",
+      "error": "No se pudo anular el canje."
+    }
+  }
+}

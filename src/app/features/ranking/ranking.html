@@ -1,0 +1,65 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-semibold text-foreground">{{ 'ranking.title' | translate }}</h1>
+      <p class="text-sm text-muted-foreground">{{ 'ranking.subtitle' | translate }}</p>
+    </div>
+    <app-excel-download-button [loading]="downloading()" (download)="downloadExcel()" />
+  </div>
+
+  @if (ready()) {
+    <app-filters [fields]="filterFields()" [initialValues]="initialFilters()" (search)="onSearch($event)" (clear)="onClear()" />
+  }
+
+  @if (errorCode()) {
+    <div class="rounded-lg border border-border">
+      <app-error-state [code]="errorCode()!" />
+    </div>
+  } @else {
+    <!-- Podio: los tres primeros equipos. -->
+    @if (podium().length > 0) {
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        @for (team of podium(); track team.teamId; let i = $index) {
+          <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+            <div class="absolute inset-x-0 top-0 h-1" [class]="podiumColors[i]"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  {{ 'ranking.place' | translate: { position: team.position } }}
+                </span>
+                <span class="text-lg font-semibold text-foreground">{{ team.teamName }}</span>
+              </div>
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-lg text-white [&_svg]:size-6" [class]="podiumColors[i]">
+                <app-icon name="trophy" />
+              </span>
+            </div>
+            <p class="mt-2 text-2xl font-bold text-foreground">{{ formatCash(team.totalEarned) }}</p>
+            <p class="text-xs text-muted-foreground">
+              {{ 'ranking.cardDetail' | translate: { members: team.activeMembers, balance: formatCash(team.balance) } }}
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="flex flex-col gap-3 rounded-md border border-border bg-surface p-4">
+        <h2 class="text-sm font-semibold text-foreground">{{ 'ranking.chartTitle' | translate }}</h2>
+        <app-bar-chart [items]="chartItems()" [valueFormatter]="formatCash" />
+      </div>
+    }
+
+    <app-table [columns]="columns()" [rows]="rows()" [loading]="loading()" [emptyMessage]="'table.empty' | translate" />
+
+    @if (rows().length > 0) {
+      <!-- "TOTAL CAMPAÑA" del Excel. -->
+      <div class="grid grid-cols-2 gap-3 rounded-md border border-border bg-surface p-4 text-sm sm:grid-cols-4 lg:grid-cols-7">
+        <div class="col-span-2 flex items-center font-semibold text-foreground sm:col-span-4 lg:col-span-1">{{ 'ranking.total' | translate }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.members' | translate }}</span>{{ totals().members }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.presentations' | translate }}</span>{{ totals().presentations }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.books' | translate }}</span>{{ totals().books }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.earned' | translate }}</span>{{ formatCash(totals().earned) }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.redeemed' | translate }}</span>{{ formatCash(totals().redeemed) }}</div>
+        <div><span class="block text-xs text-muted-foreground">{{ 'ranking.columns.balance' | translate }}</span><span class="font-semibold">{{ formatCash(totals().balance) }}</span></div>
+      </div>
+    }
+  }
+</div>

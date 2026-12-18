@@ -1,0 +1,65 @@
+<app-dialog
+  [title]="(isEdit ? 'dailyReports.form.editTitle' : 'dailyReports.form.newTitle') | translate"
+  [saveDisabled]="saveDisabled()"
+  size="large"
+  (save)="onSave()"
+  (cancel)="onCancel()"
+>
+  <form [formGroup]="form" class="grid grid-cols-1 gap-5 md:grid-cols-[1fr_16rem]">
+    <div class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        @if (!isEdit) {
+          <app-select formControlName="campaignId" [label]="'common.campaign' | translate" [options]="campaignOptions()" />
+        }
+        <app-date-picker formControlName="reportDate" [label]="'dailyReports.form.date' | translate" [required]="true" />
+        <app-select
+          [class.sm:col-span-2]="!isEdit"
+          formControlName="canvasserId"
+          [label]="'dailyReports.form.canvasser' | translate"
+          [options]="canvasserOptions()"
+          [required]="true"
+        />
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <app-input formControlName="hours" type="number" [decimals]="2" [min]="0" [label]="'dailyReports.form.hours' | translate" />
+        <app-input formControlName="presentations" type="number" [decimals]="0" [min]="0" [label]="'dailyReports.form.presentations' | translate" />
+        <app-input formControlName="books" type="number" [decimals]="0" [min]="0" [label]="'dailyReports.form.books' | translate" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <app-checkbox formControlName="hasBonus">{{ 'dailyReports.form.hasBonus' | translate }}</app-checkbox>
+        @if (values()?.bonusGoal; as goal) {
+          <p class="pl-7 text-xs text-muted-foreground">{{ 'dailyReports.form.bonusGoal' | translate: { goal: goal } }}</p>
+        }
+      </div>
+
+      <app-input formControlName="notes" [label]="'dailyReports.form.notes' | translate" [maxLength]="255" />
+
+      @if (!hasActivity()) {
+        <p class="text-xs text-muted-foreground">{{ 'dailyReports.form.activityRequired' | translate }}</p>
+      }
+    </div>
+
+    <!-- Vista previa de los billetes: la misma fórmula del Excel (el servidor la vuelve a calcular). -->
+    <aside class="flex flex-col gap-3 self-start rounded-lg border border-border bg-background p-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{{ 'dailyReports.form.preview' | translate }}</span>
+      @if (values()) {
+        <ul class="flex flex-col gap-2 text-sm">
+          @for (line of breakdown(); track line.labelKey) {
+            <li class="flex items-baseline justify-between gap-2">
+              <span class="text-muted-foreground">{{ line.labelKey | translate }} <span class="text-xs">({{ line.quantity }} × {{ line.value }})</span></span>
+              <span class="font-medium text-foreground">{{ formatCash(line.subtotal) }}</span>
+            </li>
+          }
+        </ul>
+        <div class="flex items-baseline justify-between border-t border-border pt-3">
+          <span class="text-sm font-semibold text-foreground">{{ 'dailyReports.form.total' | translate }}</span>
+          <span class="text-2xl font-bold text-accent">{{ formatCash(total()) }}</span>
+        </div>
+      } @else {
+        <p class="text-sm text-muted-foreground">{{ 'dailyReports.form.previewEmpty' | translate }}</p>
+      }
+    </aside>
+  </form>
+</app-dialog>

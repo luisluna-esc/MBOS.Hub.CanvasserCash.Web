@@ -1,0 +1,54 @@
+<app-dialog
+  [title]="'redemptions.form.title' | translate"
+  [saveDisabled]="saveDisabled()"
+  [saveLabel]="'redemptions.form.submit' | translate"
+  size="large"
+  (save)="onSave()"
+  (cancel)="onCancel()"
+>
+  <form [formGroup]="form" class="grid grid-cols-1 gap-5 md:grid-cols-[1fr_16rem]">
+    <div class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <app-select formControlName="campaignId" [label]="'common.campaign' | translate" [options]="campaignOptions()" />
+        <app-date-picker formControlName="redemptionDate" [label]="'redemptions.form.date' | translate" [required]="true" />
+        <app-select
+          class="sm:col-span-2"
+          formControlName="canvasserId"
+          [label]="'redemptions.form.canvasser' | translate"
+          [options]="canvasserOptions()"
+          [required]="true"
+        />
+        <app-select formControlName="prizeId" [label]="'redemptions.form.prize' | translate" [options]="prizeOptions()" [required]="true" />
+        <app-input formControlName="quantity" type="number" [decimals]="0" [min]="1" [label]="'redemptions.form.quantity' | translate" [required]="true" />
+      </div>
+      <app-input formControlName="notes" [label]="'redemptions.form.notes' | translate" [maxLength]="255" />
+      @if (prizes().length === 0) {
+        <p class="text-xs text-muted-foreground">{{ 'redemptions.form.noPrizes' | translate }}</p>
+      }
+    </div>
+
+    <!-- Saldo del colportor, costo del canje y lo que le queda. -->
+    <aside class="flex flex-col gap-3 self-start rounded-lg border border-border bg-background p-4 text-sm">
+      <div class="flex items-baseline justify-between">
+        <span class="text-muted-foreground">{{ 'redemptions.form.balance' | translate }}</span>
+        <span class="font-semibold text-foreground">{{ balance() === null ? '—' : formatCash(balance()) }}</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <span class="text-muted-foreground">{{ 'redemptions.form.cost' | translate }}</span>
+        <span class="font-semibold text-foreground">− {{ formatCash(total()) }}</span>
+      </div>
+      <div class="flex items-baseline justify-between border-t border-border pt-3">
+        <span class="font-semibold text-foreground">{{ 'redemptions.form.remaining' | translate }}</span>
+        <span class="text-2xl font-bold" [class.text-danger]="insufficient()" [class.text-accent]="!insufficient()">
+          {{ balance() === null ? '—' : formatCash(remaining()) }}
+        </span>
+      </div>
+      @if (insufficient()) {
+        <p class="text-xs text-danger">{{ 'redemptions.form.insufficient' | translate }}</p>
+      }
+      @if (outOfStock()) {
+        <p class="text-xs text-danger">{{ 'redemptions.form.outOfStock' | translate: { stock: selectedPrize()?.stock ?? 0 } }}</p>
+      }
+    </aside>
+  </form>
+</app-dialog>

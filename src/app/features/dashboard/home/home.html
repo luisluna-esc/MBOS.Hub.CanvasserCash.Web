@@ -1,0 +1,172 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <h1 class="text-2xl font-semibold text-foreground">{{ 'home.greeting' | translate: { username: username() } }}</h1>
+    @if (campaignOptions().length > 1) {
+      <app-select
+        class="w-64"
+        [label]="'common.campaign' | translate"
+        [options]="campaignOptions()"
+        [ngModel]="campaignId()"
+        (ngModelChange)="onCampaignChange($event)"
+      />
+    }
+  </div>
+
+  <!-- Portada del rol (mismo diseño que CheckInvoice): fondo de la marca, ícono grande y tareas numeradas. -->
+  @if (roleInfo(); as info) {
+    <section class="relative overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground shadow-lg sm:p-8">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/35 via-transparent to-white/10"></div>
+      <div class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/5"></div>
+      <div class="pointer-events-none absolute -bottom-24 right-24 size-56 rounded-full bg-white/5"></div>
+      <div class="pointer-events-none absolute right-8 top-6 text-primary-foreground/10 [&_svg]:size-40">
+        <app-icon [name]="info.icon" />
+      </div>
+
+      <div class="relative flex flex-col gap-6">
+        <div class="flex items-start gap-4">
+          <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 [&_svg]:size-7">
+            <app-icon [name]="info.icon" />
+          </div>
+          <div class="flex min-w-0 flex-col gap-1">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary-foreground/70">{{ 'home.yourRoleLabel' | translate }}</span>
+            <h2 class="text-3xl font-bold leading-tight">{{ activeRole() }}</h2>
+          </div>
+        </div>
+
+        <p class="max-w-3xl text-base leading-relaxed text-primary-foreground/90">{{ info.summary | translate }}</p>
+
+        @if (info.tasks.length > 0) {
+          <div class="flex flex-col gap-3">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary-foreground/70">{{ 'home.whatYouDo' | translate }}</span>
+            <ul class="grid grid-cols-1 gap-3 md:grid-cols-3">
+              @for (task of info.tasks; track task; let i = $index) {
+                <li class="flex items-start gap-3 rounded-lg bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
+                  <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-sm font-bold text-primary">{{ i + 1 }}</span>
+                  <span class="text-sm font-medium leading-snug">{{ task }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorCode()) {
+    <div class="rounded-lg border border-border">
+      <app-error-state [code]="errorCode()!" />
+    </div>
+  } @else if (loading()) {
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <div class="rounded-md border border-border p-4">
+          <app-skeleton height="0.75rem" width="60%" />
+          <div class="mt-2"><app-skeleton height="1.5rem" width="80%" /></div>
+        </div>
+      }
+    </div>
+  } @else if (data(); as d) {
+    @if (!d.campaignId) {
+      <p class="rounded-md border border-border bg-surface p-6 text-sm text-muted-foreground">{{ 'home.noCampaign' | translate }}</p>
+    } @else {
+      <div class="flex items-center gap-2 text-sm text-muted-foreground">
+        <app-icon name="clock" />
+        <span>{{ 'home.campaignLabel' | translate: { name: d.campaignName ?? '' } }}</span>
+      </div>
+
+      <!-- Totales de la campaña: cada número con su color e ícono. -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-3"></div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm text-muted-foreground">{{ 'home.dashboard.earned' | translate }}</span>
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-chart-3/15 text-chart-3"><app-icon name="cash" /></span>
+          </div>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ formatCash(d.totalEarned) }}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-6"></div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm text-muted-foreground">{{ 'home.dashboard.redeemed' | translate }}</span>
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-chart-6/15 text-chart-6"><app-icon name="gift" /></span>
+          </div>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ formatCash(d.totalRedeemed) }}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-1"></div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm text-muted-foreground">{{ 'home.dashboard.balance' | translate }}</span>
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-chart-1/15 text-chart-1"><app-icon name="receivable" /></span>
+          </div>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ formatCash(d.balance) }}</p>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-border bg-surface p-4">
+          <div class="absolute inset-x-0 top-0 h-1 bg-chart-5"></div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm text-muted-foreground">{{ 'home.dashboard.canvassers' | translate }}</span>
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-chart-5/15 text-chart-5"><app-icon name="team" /></span>
+          </div>
+          <p class="mt-1 text-2xl font-semibold text-foreground">{{ d.activeCanvassers }}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="flex items-center gap-3 rounded-md border border-border bg-surface p-4">
+          <span class="flex size-9 items-center justify-center rounded-lg bg-chart-2/15 text-chart-2"><app-icon name="clock" /></span>
+          <div><span class="block text-xs text-muted-foreground">{{ 'home.dashboard.hours' | translate }}</span><span class="text-lg font-semibold">{{ formatQuantity(d.totalHours) }}</span></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-md border border-border bg-surface p-4">
+          <span class="flex size-9 items-center justify-center rounded-lg bg-chart-4/15 text-chart-4"><app-icon name="presentation" /></span>
+          <div><span class="block text-xs text-muted-foreground">{{ 'home.dashboard.presentations' | translate }}</span><span class="text-lg font-semibold">{{ formatQuantity(d.totalPresentations) }}</span></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-md border border-border bg-surface p-4">
+          <span class="flex size-9 items-center justify-center rounded-lg bg-chart-3/15 text-chart-3"><app-icon name="book" /></span>
+          <div><span class="block text-xs text-muted-foreground">{{ 'home.dashboard.books' | translate }}</span><span class="text-lg font-semibold">{{ formatQuantity(d.totalBooks) }}</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="flex flex-col gap-3 rounded-md border border-border bg-surface p-4">
+          <h2 class="text-sm font-semibold text-foreground">{{ 'home.dashboard.teamsChart' | translate }}</h2>
+          @if (teamItems().length > 0) {
+            <app-bar-chart [items]="teamItems()" [valueFormatter]="formatCash" />
+          } @else {
+            <p class="text-sm text-muted-foreground">{{ 'home.dashboard.empty' | translate }}</p>
+          }
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-md border border-border bg-surface p-4">
+          <h2 class="text-sm font-semibold text-foreground">{{ 'home.dashboard.topCanvassers' | translate }}</h2>
+          @if (d.topCanvassers.length > 0) {
+            <ol class="flex flex-col divide-y divide-border text-sm">
+              @for (c of d.topCanvassers; track c.canvasserId; let i = $index) {
+                <li class="flex items-center gap-3 py-2">
+                  <span
+                    class="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                    [class]="i < 3 ? 'text-white ' + (i === 0 ? 'bg-chart-4' : i === 1 ? 'bg-chart-2' : 'bg-chart-6') : 'bg-background text-muted-foreground'"
+                  >{{ i + 1 }}</span>
+                  <span class="min-w-0 flex-1 truncate">
+                    <span class="font-medium text-foreground">{{ c.fullName }}</span>
+                    <span class="text-xs text-muted-foreground"> · {{ c.teamName }}</span>
+                  </span>
+                  <span class="font-semibold text-foreground">{{ formatCash(c.totalEarned) }}</span>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="text-sm text-muted-foreground">{{ 'home.dashboard.empty' | translate }}</p>
+          }
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-md border border-border bg-surface p-4 lg:col-span-2">
+          <h2 class="text-sm font-semibold text-foreground">{{ 'home.dashboard.dailyChart' | translate }}</h2>
+          @if (dailyItems().length > 0) {
+            <app-bar-chart [items]="dailyItems()" [valueFormatter]="formatCash" />
+          } @else {
+            <p class="text-sm text-muted-foreground">{{ 'home.dashboard.empty' | translate }}</p>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

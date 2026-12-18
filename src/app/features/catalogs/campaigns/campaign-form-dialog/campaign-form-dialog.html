@@ -1,0 +1,30 @@
+<app-dialog
+  [title]="(isEdit ? 'campaigns.form.editTitle' : 'campaigns.form.newTitle') | translate"
+  [saveDisabled]="saveDisabled()"
+  size="large"
+  (save)="onSave()"
+  (cancel)="onCancel()"
+>
+  <form [formGroup]="form" class="flex flex-col gap-5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <app-input class="sm:col-span-3" formControlName="name" [label]="'campaigns.form.name' | translate" [required]="true" [maxLength]="150" />
+      <app-date-picker formControlName="startDate" [label]="'campaigns.form.startDate' | translate" [required]="true" />
+      <app-date-picker formControlName="endDate" [label]="'campaigns.form.endDate' | translate" [min]="form.controls.startDate.value" />
+    </div>
+
+    <!-- Tabla de valores: la hoja "Configuracion" del Excel. -->
+    <fieldset class="flex flex-col gap-3 rounded-lg border border-border p-4">
+      <legend class="px-1 text-sm font-semibold text-foreground">{{ 'campaigns.form.valuesTitle' | translate }}</legend>
+      <p class="text-xs text-muted-foreground">{{ 'campaigns.form.valuesHint' | translate }}</p>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <app-input formControlName="hourValue" type="number" [decimals]="2" [min]="0" [label]="'campaigns.form.hourValue' | translate" [required]="true" />
+        <app-input formControlName="presentationValue" type="number" [decimals]="2" [min]="0" [label]="'campaigns.form.presentationValue' | translate" [required]="true" />
+        <app-input formControlName="bookValue" type="number" [decimals]="2" [min]="0" [label]="'campaigns.form.bookValue' | translate" [required]="true" />
+        <app-input formControlName="bonusValue" type="number" [decimals]="2" [min]="0" [label]="'campaigns.form.bonusValue' | translate" [required]="true" />
+      </div>
+      <app-input formControlName="bonusGoal" [label]="'campaigns.form.bonusGoal' | translate" [maxLength]="255" />
+    </fieldset>
+
+    <app-checkbox formControlName="isActive">{{ 'campaigns.form.isActive' | translate }}</app-checkbox>
+  </form>
+</app-dialog>
