@@ -400,18 +400,19 @@
     },
     "columns": {
       "name": "Team",
-      "leader": "Leader",
+      "leader": "Leaders",
       "members": "Active canvassers"
     },
     "form": {
       "newTitle": "New team",
       "editTitle": "Edit team",
       "name": "Team name",
-      "leader": "Team leader",
-      "leaderHint": "User with the \"Lider de Equipo\" role: they will record this team’s reports.",
+      "leader": "Team leaders",
+      "leaderHint": "Check one or more users with the \"Lider de Equipo\" role: only they record and see this team’s data.",
       "isActive": "Active team",
       "success": "Team saved.",
-      "error": "Could not save the team."
+      "error": "Could not save the team.",
+      "noUsers": "There are no users. Create them in Administration → Users."
     },
     "delete": {
       "title": "Delete team",

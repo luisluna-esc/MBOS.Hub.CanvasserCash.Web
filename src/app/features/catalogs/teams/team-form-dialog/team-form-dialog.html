@@ -8,14 +8,24 @@
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <app-select formControlName="campaignId" [label]="'common.campaign' | translate" [options]="campaignOptions()" [required]="true" />
       <app-input formControlName="name" [label]="'teams.form.name' | translate" [required]="true" [maxLength]="100" />
-      <app-select
-        class="sm:col-span-2"
-        formControlName="leaderUserId"
-        [label]="'teams.form.leader' | translate"
-        [hint]="'teams.form.leaderHint' | translate"
-        [options]="userOptions()"
-      />
     </div>
+    <fieldset class="flex flex-col gap-2">
+      <legend class="text-sm font-medium text-foreground">{{ 'teams.form.leader' | translate }}</legend>
+      <p class="text-xs text-muted-foreground">{{ 'teams.form.leaderHint' | translate }}</p>
+      <div class="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto rounded-md border border-border p-3 sm:grid-cols-2">
+        @for (user of users(); track user.id) {
+          <app-checkbox
+            [ngModel]="leaderIds().has(user.id)"
+            (ngModelChange)="toggleLeader(user.id, $event)"
+            [ngModelOptions]="{ standalone: true }"
+          >
+            {{ user.name }}
+          </app-checkbox>
+        } @empty {
+          <p class="text-sm text-muted-foreground">{{ 'teams.form.noUsers' | translate }}</p>
+        }
+      </div>
+    </fieldset>
     <app-checkbox formControlName="isActive">{{ 'teams.form.isActive' | translate }}</app-checkbox>
   </form>
 </app-dialog>

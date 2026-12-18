@@ -2,10 +2,10 @@ export interface Team extends Record<string, unknown> {
   teamId: number;
   campaignId: number;
   name: string;
-  leaderUserId: number | null;
+  leaderUserIds: number[];
   isActive: boolean;
   campaignName?: string | null;
-  leaderName?: string | null;
+  leaderNames?: string | null;
   canvasserCount?: number;
 }
 
@@ -13,7 +13,8 @@ export interface TeamRequest {
   teamId: number;
   campaignId: number;
   name: string;
-  leaderUserId: number | null;
+  /** Un equipo puede tener varios líderes. */
+  leaderUserIds: number[];
   isActive: boolean;
 }
 

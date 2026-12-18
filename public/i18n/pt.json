@@ -400,18 +400,19 @@
     },
     "columns": {
       "name": "Equipe",
-      "leader": "Líder",
+      "leader": "Líderes",
       "members": "Colportores ativos"
     },
     "form": {
       "newTitle": "Nova equipe",
       "editTitle": "Editar equipe",
       "name": "Nome da equipe",
-      "leader": "Líder da equipe",
-      "leaderHint": "Usuário com a função \"Lider de Equipo\": registrará os relatórios desta equipe.",
+      "leader": "Líderes da equipe",
+      "leaderHint": "Marque um ou mais usuários com a função \"Lider de Equipo\": só eles registram e veem os dados desta equipe.",
       "isActive": "Equipe ativa",
       "success": "Equipe salva.",
-      "error": "Não foi possível salvar a equipe."
+      "error": "Não foi possível salvar a equipe.",
+      "noUsers": "Não há usuários. Crie em Administração → Usuários."
     },
     "delete": {
       "title": "Excluir equipe",

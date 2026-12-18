@@ -400,18 +400,19 @@
     },
     "columns": {
       "name": "Equipo",
-      "leader": "Líder",
+      "leader": "Líderes",
       "members": "Colportores activos"
     },
     "form": {
       "newTitle": "Nuevo equipo",
       "editTitle": "Editar equipo",
       "name": "Nombre del equipo",
-      "leader": "Líder de equipo",
-      "leaderHint": "Usuario con rol \"Lider de Equipo\": registrará los reportes de este equipo.",
+      "leader": "Líderes de equipo",
+      "leaderHint": "Marca uno o varios usuarios con rol \"Lider de Equipo\": solo ellos registran y ven los datos de este equipo.",
       "isActive": "Equipo activo",
       "success": "Equipo guardado.",
-      "error": "No se pudo guardar el equipo."
+      "error": "No se pudo guardar el equipo.",
+      "noUsers": "No hay usuarios. Créalos en Administración → Usuarios."
     },
     "delete": {
       "title": "Eliminar equipo",

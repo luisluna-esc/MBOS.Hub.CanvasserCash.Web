@@ -1,7 +1,7 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { map, startWith } from 'rxjs';
 import { CampaignContextService } from '../../../../core/campaigns/campaign-context.service';
 import { CatalogItem } from '../../../../core/catalogs/catalog.models';
@@ -24,7 +24,7 @@ export interface TeamFormDialogData {
 
 @Component({
   selector: 'app-team-form-dialog',
-  imports: [ReactiveFormsModule, Dialog, AppInput, Select, Checkbox, TranslatePipe],
+  imports: [ReactiveFormsModule, FormsModule, Dialog, AppInput, Select, Checkbox, TranslatePipe],
   templateUrl: './team-form-dialog.html',
 })
 export class TeamFormDialog {
@@ -38,13 +38,12 @@ export class TeamFormDialog {
 
   protected readonly saving = signal(false);
   protected readonly isEdit = !!this.data.team;
-  private readonly users = signal<CatalogItem[]>([]);
+  protected readonly users = signal<CatalogItem[]>([]);
+  /** Líderes marcados (un equipo puede tener varios). */
+  protected readonly leaderIds = signal(new Set<number>(this.data.team?.leaderUserIds ?? []));
 
   protected readonly campaignOptions = computed<SelectOption[]>(() =>
     this.campaignContext.campaigns().map((c) => ({ value: String(c.id), label: c.name }))
-  );
-  protected readonly userOptions = computed<SelectOption[]>(() =>
-    this.users().map((u) => ({ value: String(u.id), label: u.name }))
   );
 
   protected readonly form = new FormGroup({
@@ -53,7 +52,6 @@ export class TeamFormDialog {
       validators: [Validators.required],
     }),
     name: new FormControl(this.data.team?.name ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
-    leaderUserId: new FormControl(this.data.team?.leaderUserId ? String(this.data.team.leaderUserId) : '', { nonNullable: true }),
     isActive: new FormControl(this.data.team?.isActive ?? true, { nonNullable: true }),
   });
 
@@ -79,7 +77,7 @@ export class TeamFormDialog {
       teamId: this.data.team?.teamId ?? 0,
       campaignId: Number(raw.campaignId),
       name: raw.name.trim(),
-      leaderUserId: raw.leaderUserId ? Number(raw.leaderUserId) : null,
+      leaderUserIds: [...this.leaderIds()],
       isActive: raw.isActive,
     };
     try {
@@ -95,6 +93,16 @@ export class TeamFormDialog {
     } finally {
       this.saving.set(false);
     }
+  }
+
+  protected toggleLeader(userId: number, checked: boolean): void {
+    const next = new Set(this.leaderIds());
+    if (checked) {
+      next.add(userId);
+    } else {
+      next.delete(userId);
+    }
+    this.leaderIds.set(next);
   }
 
   protected onCancel(): void {

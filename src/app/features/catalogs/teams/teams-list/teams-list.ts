@@ -50,7 +50,7 @@ export class TeamsList {
   protected readonly columns = computed<TableColumn<Team>[]>(() => [
     { key: 'name', header: this.languageService.t('teams.columns.name') },
     { key: 'campaignName', header: this.languageService.t('common.campaign') },
-    { key: 'leaderName', header: this.languageService.t('teams.columns.leader'), format: (v) => (v as string) || '—' },
+    { key: 'leaderNames', header: this.languageService.t('teams.columns.leader'), format: (v) => (v as string) || '—' },
     { key: 'canvasserCount', header: this.languageService.t('teams.columns.members'), align: 'right' },
     {
       key: 'isActive',
